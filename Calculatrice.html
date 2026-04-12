@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice</title>
+    <link rel="stylesheet" href="Calculatrice.css">
+</head>
+<body>
+    <fieldset>
+        <h3>Calculatrice</h3>
+        <section id="btn"></section>
+        <button class="top" onclick="effacer()">AC</button>
+        <button class="top" onclick="ajouter('%')">%</button>
+        <button class="top" onclick="ajouter('/')">÷</button>
+        <button class="mmm" onclick="ajouter('*')">*</button>
+        <button onclick="ajouter('7')">7</button>
+        <button onclick="ajouter('8')">8</button>
+        <button onclick="ajouter('9')">9</button>
+        <button class="mmm" onclick="ajouter('-')">-</button>
+        <button onclick="ajouter('4')" >4</button>
+        <button onclick="ajouter('5')">5</button>
+        <button onclick="ajouter('6')">6</button>
+        <button class="mmm" onclick="ajouter('+')">+</button>
+        <button onclick="ajouter('1')">1</button>
+        <button onclick="ajouter('2')">2</button>
+        <button onclick="ajouter('3')">3</button>
+        <button class="mmm" onclick="ajouter('=')">=</button>
+        <button onclick="ajouter('0')">0</button>
+        <button onclick="ajouter('.')">.</button>
+    </fieldset>
+    <script>
+         let expression = "";
+
+         function ajouter(valeur) {
+         expression += valeur;
+         document.getElementById("btn").textContent = expression;
+         }
+
+         function calculer() {
+         try {
+         let resultat = eval(expression);
+         document.getElementById("btn").textContent = resultat;
+         expression = resultat.toString();
+         } catch {
+         document.getElementById("btn").textContent = "Erreur";
+         }
+         }
+
+         function effacer() {
+         expression = "";
+         document.getElementById("btn").textContent = "";
+         }
+</script> 
+</body>
+</html>
